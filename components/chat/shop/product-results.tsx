@@ -80,9 +80,10 @@ function ProductResultCard({ product }: { product: ProductSummary }) {
   const href = safeHref(product.href, product.id);
   const price = safePrice(product.price, product.currency);
   return (
+    // No aria-label: the link's name comes from its visible text (name, price,
+    // category), so it always contains what is shown.
     <Link
       href={href}
-      aria-label={`${product.name}, ${price}`}
       className={cn(
         "group block h-full overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-foreground/20",
         focusRing,
@@ -95,7 +96,7 @@ function ProductResultCard({ product }: { product: ProductSummary }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={src}
-            alt={product.name}
+            alt=""
             loading="lazy"
             decoding="async"
             className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"

@@ -25,5 +25,7 @@ export function createAdminAgent(context: AdminContext) {
     instructions: buildAdminInstructions(context),
     tools: adminTools,
     stopWhen: isStepCount(MAX_STEPS),
+    // Retries for transient model-call failures (default is 2).
+    maxRetries: 3,
   });
 }

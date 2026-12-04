@@ -85,21 +85,26 @@ export function BashView({
         {note ? <p className="text-xs text-destructive">{note}</p> : null}
 
         {hasOutput ? (
-          <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/50 p-2 font-mono text-xs leading-relaxed">
-            <span className="mb-1 block font-sans text-[10px] uppercase tracking-wide text-muted-foreground">
-              Output
-            </span>
-            {stdout?.trim() ? (
-              <code className="block">
-                <Ansi>{stdout.trimEnd()}</Ansi>
-              </code>
-            ) : null}
-            {stderr?.trim() ? (
-              <code className="block text-destructive">
-                <Ansi>{stderr.trimEnd()}</Ansi>
-              </code>
-            ) : null}
-          </pre>
+          // Raw output is often a dump of data rows, so it is folded away. It
+          // opens by itself when the command failed, because then the error is
+          // what you want to read.
+          <details open={state === "failed"} className="text-xs">
+            <summary className="cursor-pointer select-none rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+              Show output
+            </summary>
+            <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/50 p-2 font-mono leading-relaxed">
+              {stdout?.trim() ? (
+                <code className="block">
+                  <Ansi>{stdout.trimEnd()}</Ansi>
+                </code>
+              ) : null}
+              {stderr?.trim() ? (
+                <code className="block text-destructive">
+                  <Ansi>{stderr.trimEnd()}</Ansi>
+                </code>
+              ) : null}
+            </pre>
+          </details>
         ) : state === "done" ? (
           <p className="text-xs text-muted-foreground">
             The command printed nothing.

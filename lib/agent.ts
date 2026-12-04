@@ -20,5 +20,7 @@ export function createShopAgent() {
     instructions: SHOP_AGENT_INSTRUCTIONS,
     tools: shopTools,
     stopWhen: isStepCount(MAX_STEPS),
+    // Retries for transient model-call failures (default is 2).
+    maxRetries: 3,
   });
 }

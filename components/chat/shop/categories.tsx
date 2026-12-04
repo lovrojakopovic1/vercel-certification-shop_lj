@@ -37,11 +37,16 @@ export function Categories({ data }: { data: GetAllCategoriesData }) {
               disabled={busy}
               className="h-auto min-h-8 rounded-full whitespace-normal"
               onClick={() => sendText(`Show me ${category.name}`)}
-              aria-label={`Show me ${category.name}, ${category.productCount} product${category.productCount === 1 ? "" : "s"}`}
             >
+              {/* No aria-label: the name comes from the visible text, so it
+                  always contains what is shown ("Hats 3"). The unit is only
+                  read aloud. */}
               <span>{category.name}</span>
-              <span aria-hidden="true" className="text-muted-foreground">
+              <span className="text-muted-foreground">
                 {category.productCount}
+              </span>
+              <span className="sr-only">
+                {category.productCount === 1 ? "product" : "products"}
               </span>
             </Button>
           </li>
