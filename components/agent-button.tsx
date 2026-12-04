@@ -2,6 +2,7 @@
 
 import { Bot } from "lucide-react"
 import { useSidebar } from "@/components/ui/sidebar"
+import { AGENT_TRIGGER_ID } from "@/components/chat/shop/focus"
 
 export function AgentButton() {
   const { open, openMobile, isMobile, toggleSidebar } = useSidebar()
@@ -10,6 +11,7 @@ export function AgentButton() {
   return (
     <button
       type="button"
+      id={AGENT_TRIGGER_ID}
       onClick={toggleSidebar}
       aria-label="Toggle agent panel"
       aria-expanded={isOpen}
