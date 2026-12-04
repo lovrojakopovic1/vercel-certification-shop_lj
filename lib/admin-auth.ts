@@ -16,9 +16,21 @@ export const ADMIN_COOKIE_NAME = "admin_auth";
 const TOKEN_LABEL = "ship-it-shop:admin-session:v1";
 const encoder = new TextEncoder();
 
-function configuredPassword(): string | null {
+/**
+ * Demo password from the assignment. It is used only when `ADMIN_PASSWORD` is
+ * not set, so a deployment without the variable still works. Set the variable
+ * to override it.
+ */
+const DEFAULT_ADMIN_PASSWORD = "letmeinadminagent";
+
+/** The admin password in effect: the env var if set, otherwise the demo default. */
+export function adminPassword(): string {
   const value = process.env.ADMIN_PASSWORD;
-  return value && value.length > 0 ? value : null;
+  return value && value.length > 0 ? value : DEFAULT_ADMIN_PASSWORD;
+}
+
+function configuredPassword(): string {
+  return adminPassword();
 }
 
 function toHex(bytes: ArrayBuffer): string {

@@ -11,6 +11,7 @@
  *
  * No `server-only` import: this is used inside workflow steps.
  */
+import { adminPassword } from "@/lib/admin-auth";
 import type { SaveMemoryInput } from "@/lib/admin/types";
 
 export const MEMORY_PATH = "/vercel/memory.md";
@@ -69,7 +70,7 @@ const SECRET_PATTERNS = [
 export function looksSecret(note: string): boolean {
   if (SECRET_PATTERNS.some((p) => p.test(note))) return true;
   const exact = [
-    process.env.ADMIN_PASSWORD,
+    adminPassword(),
     process.env.BYPASS_SECRET,
     process.env.AI_GATEWAY_API_KEY,
     process.env.VERCEL_OIDC_TOKEN,
